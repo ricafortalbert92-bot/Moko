@@ -3,46 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MOKO V4 - Premium Blockchain Phone</title>
+<title>MOKO V5 - Ultimate Blockchain Phone</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#7c3aed">
 <style>
 *{font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#050508;color:white}
+body{background:#050508;color:white;transition:background .3s,color .3s}
+body.light{background:#f1f1f5;color:#111}
+body.light .glass{background:rgba(255,255,255,.85);border-color:rgba(0,0,0,.08);color:#111}
+body.light .bottom-nav{background:rgba(255,255,255,.95);color:#111}
 .glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(14px)}
 .moko-bg{background:linear-gradient(135deg,#7c3aed 0%,#db2777 55%,#f59e0b 100%)}
 .glow{box-shadow:0 12px 40px rgba(168,85,247,.45)}
 .float{animation:float 3s infinite}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 input,select{color:black}
-.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(8,8,15,.97);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.08);z-index:50;padding-bottom:env(safe-area-inset-bottom)}
-.pb-safe{padding-bottom:100px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(8,8,15,.97);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.08);z-index:50}
+.pb-safe{padding-bottom:105px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99;background:#22c55e;color:black;font-weight:800;padding:10px 18px;border-radius:999px;font-size:13px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap}
-.coin-card{transition:transform .15s}.coin-card:active{transform:scale(.94)}
-.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.num{font-variant-numeric:tabular-nums}
+.tab-active{border:2px solid #a855f7!important}
 </style>
 </head>
 <body class="max-w-[480px] mx-auto min-h-screen pb-safe relative">
 <div id="toast" class="toast">✅ Success!</div>
 
 <!-- TOP -->
-<div class="flex justify-between items-center px-4 pt-4 sticky top-0 bg-[#050508]/95 backdrop-blur-md z-40 py-3">
-<div class="flex items-center gap-2.5"><div class="w-11 h-11 rounded-[14px] moko-bg flex items-center justify-center text-[22px] font-black glow">M</div><div><div class="font-black text-[20px] leading-none tracking-widest">MOKO <span class="text-[9px] bg-gradient-to-r from-purple-500 to-pink-500 px-1.5 py-0.5 rounded-full align-middle">V4 PREMIUM</span></div><div class="text-[10px] text-gray-400 mt-0.5">BLOCKCHAIN PHONE • QC • <span class="text-green-400">● ONLINE</span></div></div></div>
-<div class="flex gap-2"><button onclick="refreshPrices()" class="w-9 h-9 glass rounded-full text-sm">🔄</button><button onclick="showBackup()" class="w-9 h-9 glass rounded-full text-sm">💾</button><button onclick="showNotif()" class="w-9 h-9 glass rounded-full relative text-sm">🔔<span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-[9px] flex items-center justify-center">2</span></button></div>
+<div class="flex justify-between items-center px-4 pt-4 sticky top-0 bg-[#050508]/95 backdrop-blur-md z-40 py-3" id="topBar">
+<div class="flex items-center gap-2.5"><div class="w-11 h-11 rounded-[14px] moko-bg flex items-center justify-center text-[22px] font-black glow">M</div><div><div class="font-black text-[20px] leading-none tracking-widest">MOKO <span class="text-[9px] bg-gradient-to-r from-purple-500 to-pink-500 px-1.5 py-0.5 rounded-full align-middle">V5 ULTIMATE</span></div><div class="text-[10px] text-gray-400 mt-0.5">BLOCKCHAIN PHONE • QC • <span class="text-green-400">● ONLINE</span></div></div></div>
+<div class="flex gap-1.5"><button onclick="toggleMode()" class="w-9 h-9 glass rounded-full text-sm" title="Light/Dark">🌗</button><button onclick="refreshPrices()" class="w-9 h-9 glass rounded-full text-sm">🔄</button><button onclick="showBackup()" class="w-9 h-9 glass rounded-full text-sm">💾</button></div>
 </div>
 
+<!-- SEARCH -->
+<div class="mx-4 mt-1 flex gap-2"><input id="searchInput" oninput="filterCoins()" placeholder="🔍 Search coin, dApp, friend..." class="flex-1 rounded-full px-4 py-2.5 text-sm bg-white/10 border border-white/10 text-white placeholder-gray-400 outline-none"><button onclick="showNotif()" class="w-11 h-11 glass rounded-full relative shrink-0">🔔<span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-[9px] flex items-center justify-center">2</span></button></div>
+
 <!-- TICKER -->
-<div class="mx-4 mt-1 bg-[#12121a] rounded-full px-3 py-2 flex items-center gap-2 text-xs"><span class="bg-green-500 text-black px-2 py-1 rounded-full font-black shrink-0 text-[10px]">● LIVE</span><div class="overflow-hidden whitespace-nowrap flex-1"><div id="ticker" class="inline-block">Loading real prices...</div></div></div>
-<div class="text-center text-[10px] text-gray-500 mt-1"><span id="lastUpdate">Connecting to CoinGecko...</span> • <button onclick="refreshPrices()" class="text-blue-400 underline">Refresh</button> • <button onclick="resetWallet()" class="text-red-400 underline">Reset Wallet</button></div>
+<div class="mx-4 mt-2 bg-[#12121a] rounded-full px-3 py-2 flex items-center gap-2 text-xs"><span class="bg-green-500 text-black px-2 py-1 rounded-full font-black shrink-0 text-[10px]">● LIVE</span><div class="overflow-hidden whitespace-nowrap flex-1"><div id="ticker" class="inline-block">Loading real prices...</div></div></div>
+<div class="text-center text-[10px] text-gray-500 mt-1"><span id="lastUpdate">Connecting...</span> • <button onclick="refreshPrices()" class="text-blue-400 underline">Refresh</button> • <button onclick="resetWallet()" class="text-red-400 underline">Reset</button></div>
 
 <!-- HERO -->
 <div class="mx-4 mt-2 moko-bg rounded-[28px] p-5 glow relative overflow-hidden">
 <div class="flex justify-between items-center"><span class="text-[11px] bg-black/30 px-2.5 py-1 rounded-full">💰 Total Balance (PHP)</span><button onclick="toggleHide()" id="eyeBtn" class="text-[11px] bg-white text-black px-2.5 py-1 rounded-full font-black">👁️ HIDE</button></div>
 <div class="font-black text-[44px] leading-none mt-2 num" id="totalBal">₱0</div>
-<div class="text-xs mt-1 opacity-90" id="totalChange">Loading...</div>
-<canvas id="chart" class="w-full mt-3 rounded-xl" height="96"></canvas>
-<div class="flex justify-between text-[10px] text-white/70 mt-1 px-1"><span>09:00</span><span>12:00</span><span>15:00</span><span class="bg-white text-black px-2 rounded-full font-bold">NOW</span></div>
+<div class="flex justify-between items-center mt-1"><span class="text-xs opacity-90" id="totalChange">Loading...</span><button onclick="setAlert()" class="text-[11px] bg-black/30 px-2 py-1 rounded-full">🔔 Price Alert</button></div>
+<!-- BIG CHART -->
+<div class="bg-black/25 rounded-2xl mt-3 p-2"><div class="flex justify-between text-[10px] text-white/70 px-1"><span id="chartLow">Low: ₱0</span><span class="font-bold text-white">MOKO / PHP - 24H</span><span id="chartHigh">High: ₱0</span></div><canvas id="chart" class="w-full mt-1" height="110"></canvas><div class="flex justify-between text-[10px] text-white/70 mt-1 px-1"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span class="bg-white text-black px-2 rounded-full font-bold">NOW</span></div></div>
 <div class="grid grid-cols-4 gap-2 mt-3">
 <button onclick="openModal('send')" class="bg-white text-black font-black py-3 rounded-2xl text-[13px] active:scale-95">📤<br>Send</button>
 <button onclick="openModal('receive')" class="bg-black text-white font-black py-3 rounded-2xl text-[13px] active:scale-95">📥<br>Receive</button>
@@ -51,27 +57,36 @@ input,select{color:black}
 </div>
 </div>
 
-<!-- COINS V4 - FIXED DECIMALS -->
-<div class="mx-4 mt-3 grid grid-cols-4 gap-2 text-center">
-<div onclick="selectCoin('MOKO')" class="coin-card glass rounded-[20px] p-3 cursor-pointer"><div class="w-10 h-10 mx-auto rounded-full moko-bg flex items-center justify-center font-black text-lg">M</div><div class="text-[11px] font-bold mt-1.5">MOKO</div><div class="font-bold text-[13px] num" id="mokoAmt">0</div><div class="text-[10px] text-gray-400 num" id="mokoPrice">₱3.20</div><div class="text-[10px] text-green-400 font-bold">+15.2%</div></div>
-<div onclick="selectCoin('BTC')" class="coin-card glass rounded-[20px] p-3 cursor-pointer"><div class="w-10 h-10 mx-auto rounded-full bg-orange-500 flex items-center justify-center font-black text-lg">₿</div><div class="text-[11px] font-bold mt-1.5">BTC</div><div class="font-bold text-[13px] num" id="btcAmt">0.001</div><div class="text-[10px] text-gray-400 num" id="btcPrice">Loading</div><div class="text-[10px] font-bold" id="btcChange">--</div></div>
-<div onclick="selectCoin('SOL')" class="coin-card glass rounded-[20px] p-3 cursor-pointer"><div class="w-10 h-10 mx-auto rounded-full bg-gradient-to-br from-green-400 to-purple-500 flex items-center justify-center font-black text-lg">◎</div><div class="text-[11px] font-bold mt-1.5">SOL</div><div class="font-bold text-[13px] num" id="solAmt">10</div><div class="text-[10px] text-gray-400 num" id="solPrice">Loading</div><div class="text-[10px] font-bold" id="solChange">--</div></div>
-<div onclick="selectCoin('ETH')" class="coin-card glass rounded-[20px] p-3 cursor-pointer"><div class="w-10 h-10 mx-auto rounded-full bg-blue-500 flex items-center justify-center font-black text-lg">Ξ</div><div class="text-[11px] font-bold mt-1.5">ETH</div><div class="font-bold text-[13px] num" id="ethAmt">0.01</div><div class="text-[10px] text-gray-400 num" id="ethPrice">Loading</div><div class="text-[10px] font-bold" id="ethChange">--</div></div>
+<!-- COINS -->
+<div class="mx-4 mt-3 grid grid-cols-4 gap-2 text-center" id="coinGrid">
+<div onclick="selectCoin('MOKO')" class="glass rounded-[20px] p-3 cursor-pointer active:scale-95 coin-item" data-name="MOKO"><div class="w-10 h-10 mx-auto rounded-full moko-bg flex items-center justify-center font-black text-lg">M</div><div class="text-[11px] font-bold mt-1.5">MOKO</div><div class="font-bold text-[13px] num" id="mokoAmt">0</div><div class="text-[10px] text-gray-400 num" id="mokoPrice">₱3.20</div><div class="text-[10px] text-green-400 font-bold">+15.2% 🔥</div></div>
+<div onclick="selectCoin('BTC')" class="glass rounded-[20px] p-3 cursor-pointer active:scale-95 coin-item" data-name="BTC"><div class="w-10 h-10 mx-auto rounded-full bg-orange-500 flex items-center justify-center font-black text-lg">₿</div><div class="text-[11px] font-bold mt-1.5">BTC</div><div class="font-bold text-[13px] num" id="btcAmt">0.001</div><div class="text-[10px] text-gray-400 num" id="btcPrice">Loading</div><div class="text-[10px] font-bold" id="btcChange">--</div></div>
+<div onclick="selectCoin('SOL')" class="glass rounded-[20px] p-3 cursor-pointer active:scale-95 coin-item" data-name="SOL"><div class="w-10 h-10 mx-auto rounded-full bg-gradient-to-br from-green-400 to-purple-500 flex items-center justify-center font-black text-lg">◎</div><div class="text-[11px] font-bold mt-1.5">SOL</div><div class="font-bold text-[13px] num" id="solAmt">10</div><div class="text-[10px] text-gray-400 num" id="solPrice">Loading</div><div class="text-[10px] font-bold" id="solChange">--</div></div>
+<div onclick="selectCoin('ETH')" class="glass rounded-[20px] p-3 cursor-pointer active:scale-95 coin-item" data-name="ETH"><div class="w-10 h-10 mx-auto rounded-full bg-blue-500 flex items-center justify-center font-black text-lg">Ξ</div><div class="text-[11px] font-bold mt-1.5">ETH</div><div class="font-bold text-[13px] num" id="ethAmt">0.01</div><div class="text-[10px] text-gray-400 num" id="ethPrice">Loading</div><div class="text-[10px] font-bold" id="ethChange">--</div></div>
 </div>
 
-<!-- STAKE V4 -->
-<div class="mx-4 mt-3 bg-gradient-to-r from-[#2a0a4a] to-[#4a0a2a] border border-purple-500/30 rounded-[22px] p-4" id="stakeCard">
+<!-- LEADERBOARD -->
+<div class="mx-4 mt-3 glass rounded-[22px] p-4">
+<div class="flex justify-between"><h3 class="font-bold">🏆 MOKO Leaderboard - Top Holders</h3><span class="text-[11px] bg-yellow-400 text-black px-2 py-1 rounded-full font-black">YOU #1</span></div>
+<div class="space-y-2 mt-2 text-sm">
+<div class="flex justify-between items-center bg-yellow-400/10 border border-yellow-400/30 rounded-xl p-2.5"><div class="flex gap-2 items-center"><span class="text-lg">🥇</span><span class="font-bold">G, Taga QC (Ikaw!)</span></div><span class="font-black text-yellow-400" id="leaderYou">0 MOKO</span></div>
+<div class="flex justify-between items-center bg-white/5 rounded-xl p-2.5"><div class="flex gap-2 items-center"><span>🥈</span><span>Jishuka</span></div><span class="font-bold">890 MOKO</span></div>
+<div class="flex justify-between items-center bg-white/5 rounded-xl p-2.5"><div class="flex gap-2 items-center"><span>🥉</span><span>Grid</span></div><span class="font-bold">750 MOKO</span></div>
+</div>
+</div>
+
+<!-- STAKE -->
+<div class="mx-4 mt-3 bg-gradient-to-r from-[#2a0a4a] to-[#4a0a2a] border border-purple-500/30 rounded-[22px] p-4">
 <div class="flex justify-between items-center"><span class="font-bold text-sm">💰 Staked MOKO • 12% APY</span><span class="text-[11px] bg-green-500 text-black px-2 py-1 rounded-full font-black">EARNING</span></div>
-<div class="flex justify-between items-end mt-2"><div><div class="font-black text-[26px] num"><span id="stakedAmt">0</span> <span class="text-sm text-gray-400">MOKO</span></div><div class="text-xs text-gray-300">Rewards: <b class="text-yellow-300 num" id="stakeRewards">0.00</b> MOKO</div></div><button onclick="claimStake()" class="bg-yellow-400 text-black font-black px-4 py-2.5 rounded-full text-xs">CLAIM!</button></div>
+<div class="flex justify-between items-end mt-2"><div><div class="font-black text-[26px] num"><span id="stakedAmt">0</span> <span class="text-sm text-gray-400">MOKO</span></div><div class="text-xs text-gray-300">Rewards: <b class="text-yellow-300 num" id="stakeRewards">0.00</b> MOKO • Next reward in <span id="stakeTimer">30s</span></div></div><button onclick="claimStake()" class="bg-yellow-400 text-black font-black px-4 py-2.5 rounded-full text-xs shrink-0">CLAIM!</button></div>
 <div class="w-full bg-white/10 rounded-full h-2 mt-3 overflow-hidden"><div id="stakeBar" class="bg-gradient-to-r from-yellow-400 to-green-400 h-2 rounded-full" style="width:10%"></div></div>
-<div class="text-[10px] text-gray-400 mt-1">Kikita ka every 30 seconds habang naka-stake!</div>
 </div>
 <button onclick="openModal('stake')" class="mx-4 mt-2 w-[calc(100%-32px)] bg-purple-600 font-black py-3 rounded-full text-sm">💰 STAKE MOKO - Kita Ka 12% APY!</button>
 
 <!-- FACE ID -->
 <div class="mx-4 mt-3 glass rounded-[24px] p-4">
 <div class="flex justify-between"><span class="font-bold">📸 MOKO Face ID</span><span class="text-[11px] bg-green-500 text-black px-2 py-1 rounded-full font-black" id="faceStatus">OFF</span></div>
-<div class="text-xs text-gray-400 mt-1">Mukha mo lang makakabukas!</div>
+<div class="text-xs text-gray-400 mt-1">Mukha mo lang makakabukas! Try mo na, G!</div>
 <div id="cameraArea" class="hidden mt-3 relative bg-black rounded-2xl h-[200px] overflow-hidden">
 <video id="video" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
 <div id="noCam" class="absolute inset-0 flex flex-col items-center justify-center"><div class="text-5xl">📸</div><div class="text-xs mt-2">Allow mo camera!</div></div>
@@ -82,13 +97,19 @@ input,select{color:black}
 <div class="grid grid-cols-2 gap-2 mt-2"><button onclick="openCamera()" class="bg-blue-600 font-black py-3 rounded-full text-sm">📸 OPEN CAMERA</button><button onclick="verifyFace()" class="bg-purple-600 font-black py-3 rounded-full text-sm">✅ VERIFY FACE</button></div>
 </div>
 
-<!-- DAPP -->
-<div class="mx-4 mt-3"><div class="flex justify-between"><h3 class="font-bold">🛒 MOKO dApp Store</h3><span class="text-[11px] bg-green-500 text-black px-2 py-1 rounded-full font-bold">SAFE</span></div>
+<!-- DAPP V5 - FIXED ICONS -->
+<div class="mx-4 mt-3"><div class="flex justify-between"><h3 class="font-bold">🛒 MOKO dApp Store</h3><span class="text-[11px] bg-green-500 text-black px-2 py-1 rounded-full font-bold">SAFE • VERIFIED</span></div>
 <div class="grid grid-cols-4 gap-2 mt-2 text-center">
-<div onclick="openModal('swap')" class="glass rounded-2xl p-3 cursor-pointer"><div class="text-[26px] float">🔄</div><div class="text-[10px] font-bold mt-1">Swap</div></div>
-<div onclick="openModal('stake')" class="glass rounded-2xl p-3 cursor-pointer"><div class="text-[26px] float">💰</div><div class="text-[10px] font-bold mt-1">Stake</div></div>
-<div onclick="openModal('nft')" class="glass rounded-2xl p-3 cursor-pointer"><div class="text-[26px] float">🎨</div><div class="text-[10px] font-bold mt-1">NFT</div></div>
-<div onclick="openModal('game')" class="glass rounded-2xl p-3 cursor-pointer"><div class="text-[26px] float">🎮</div><div class="text-[10px] font-bold mt-1">Game</div></div>
+<div onclick="openModal('swap')" class="glass rounded-2xl p-3 cursor-pointer active:scale-95"><div class="text-[28px] float">🔄</div><div class="text-[10px] font-bold mt-1">Swap</div><div class="text-[9px] text-gray-400">MOKO↔SOL</div></div>
+<div onclick="openModal('stake')" class="glass rounded-2xl p-3 cursor-pointer active:scale-95"><div class="text-[28px] float">💰</div><div class="text-[10px] font-bold mt-1">Stake</div><div class="text-[9px] text-gray-400">12% APY</div></div>
+<div onclick="openModal('nft')" class="glass rounded-2xl p-3 cursor-pointer active:scale-95"><div class="text-[28px] float">🎨</div><div class="text-[10px] font-bold mt-1">NFT</div><div class="text-[9px] text-gray-400">Dragon</div></div>
+<div onclick="openModal('game')" class="glass rounded-2xl p-3 cursor-pointer active:scale-95"><div class="text-[28px] float">🎮</div><div class="text-[10px] font-bold mt-1">Game</div><div class="text-[9px] text-gray-400">+10 MOKO</div></div>
+</div>
+<div class="grid grid-cols-4 gap-2 mt-2 text-center">
+<div onclick="openModal('receive')" class="glass rounded-2xl p-3 cursor-pointer active:scale-95"><div class="text-[28px]">📥</div><div class="text-[10px] font-bold mt-1">Receive</div></div>
+<div onclick="openModal('buy')" class="glass rounded-2xl p-3 cursor-pointer active:scale-95"><div class="text-[28px]">🪙</div><div class="text-[10px] font-bold mt-1">Buy</div></div>
+<div onclick="showProfile()" class="glass rounded-2xl p-3 cursor-pointer active:scale-95"><div class="text-[28px]">👤</div><div class="text-[10px] font-bold mt-1">Profile</div></div>
+<div onclick="scanPhone()" class="glass rounded-2xl p-3 cursor-pointer active:scale-95"><div class="text-[28px]">🛡️</div><div class="text-[10px] font-bold mt-1">Security</div></div>
 </div></div>
 
 <!-- DEFENSE -->
@@ -100,25 +121,20 @@ input,select{color:black}
 <div id="aiLog" class="text-xs mt-2 bg-black/40 rounded-xl p-2.5">🤖 AI Bantay na...</div>
 </div>
 
-<!-- TRANSACTIONS V4 - FIXED -->
+<!-- TRANSACTIONS -->
 <div class="mx-4 mt-3 glass rounded-[24px] p-4">
-<div class="flex justify-between items-center"><h3 class="font-bold">📜 Transactions</h3><button onclick="clearTx()" class="text-xs bg-white/10 px-2.5 py-1 rounded-full">Clear</button></div>
-<div class="text-[11px] text-gray-400">Naka-save sa phone mo! Kahit i-refresh, nandito pa rin!</div>
+<div class="flex justify-between items-center"><h3 class="font-bold">📜 Transactions</h3><div class="flex gap-1"><button onclick="filterTx('all')" id="filter-all" class="text-[11px] bg-white text-black px-2 py-1 rounded-full font-bold">All</button><button onclick="filterTx('in')" id="filter-in" class="text-[11px] bg-white/10 px-2 py-1 rounded-full">In</button><button onclick="filterTx('out')" id="filter-out" class="text-[11px] bg-white/10 px-2 py-1 rounded-full">Out</button><button onclick="clearTx()" class="text-[11px] bg-white/10 px-2 py-1 rounded-full">Clear</button></div></div>
+<div class="text-[11px] text-gray-400 mt-1">Naka-save sa phone mo! Kahit i-refresh, nandito pa rin!</div>
 <div id="txList" class="space-y-2 mt-3"></div>
 </div>
 
-<!-- SPECS -->
+<!-- PROFILE -->
 <div class="mx-4 mt-3 glass rounded-[24px] p-4">
-<h3 class="font-bold">📱 MOKO ONE V4</h3>
-<div class="grid grid-cols-2 gap-2 mt-2 text-xs">
-<div class="bg-white/5 rounded-xl p-3">📺 <b>6.7" AMOLED</b><br>120Hz Smooth!</div>
-<div class="bg-white/5 rounded-xl p-3">🧠 <b>MOKO M1 Chip</b><br>Secure!</div>
-<div class="bg-white/5 rounded-xl p-3">💾 <b>256GB</b><br>Pang-Blockchain!</div>
-<div class="bg-white/5 rounded-xl p-3">🔋 <b>5000mAh</b><br>2 Days!</div>
+<div class="flex gap-3 items-center"><div class="w-14 h-14 rounded-full moko-bg flex items-center justify-center text-2xl font-black">G</div><div><div class="font-black text-lg">G, Taga QC</div><div class="text-xs text-gray-400">MOKO...GQC...MOKO • Level: 💎 Diamond</div><div class="text-xs text-yellow-400">⭐ 4.9 • 128 Transactions • Member since 2026</div></div></div>
+<div class="grid grid-cols-3 gap-2 mt-3 text-center text-xs"><div class="bg-white/5 rounded-xl p-2.5"><div class="font-black text-base" id="profileTx">0</div>Transactions</div><div class="bg-white/5 rounded-xl p-2.5"><div class="font-black text-base" id="profileMoko">0</div>MOKO</div><div class="bg-white/5 rounded-xl p-2.5"><div class="font-black text-base text-green-400">98%</div>Safe Score</div></div>
 </div>
-<button onclick="buyPhone()" class="w-full moko-bg font-black py-4 rounded-full mt-3">🛒 PRE-ORDER - ₱12,999!</button>
-</div>
-<div class="text-center text-[11px] text-gray-500 mt-4 px-4">MOKO V4 PREMIUM • By G, Taga QC • 2026 • Fixed Decimals • Real Prices • Real Saved!</div>
+
+<div class="text-center text-[11px] text-gray-500 mt-4 px-4">MOKO V5 ULTIMATE • By G, Taga QC • 2026 • Real Prices • Real Saved • Light/Dark • QR • Leaderboard!</div>
 
 <!-- MODAL -->
 <div id="modal" class="modal hidden"><div class="bg-[#15151c] w-full max-w-[480px] rounded-t-[28px] p-5 pb-8 max-h-[88vh] overflow-y-auto">
@@ -136,20 +152,16 @@ input,select{color:black}
 </div></div>
 
 <script>
-// V4 - FIXED DECIMALS + CLEAN NUMBERS
-let data = JSON.parse(localStorage.getItem('mokoV4') || localStorage.getItem('mokoV3') || '{"moko":1300,"btc":0.001,"sol":10,"eth":0.01,"gcash":500,"tx":[],"staked":0,"rewards":0,"blocked":3}');
-// FIX OLD BUG: If staked is too big from V3 bug, cap it
+let data = JSON.parse(localStorage.getItem('mokoV5') || localStorage.getItem('mokoV4') || localStorage.getItem('mokoV3') || '{"moko":1300,"btc":0.001,"sol":10,"eth":0.01,"gcash":500,"tx":[],"staked":0,"rewards":0,"blocked":3}');
 if(data.staked>5000) data.staked=500;
-// Clean decimals: round all to 2 decimals
 function clean(n){ return Math.round(n*100)/100; }
 data.moko=clean(data.moko); data.staked=clean(data.staked); data.rewards=clean(data.rewards);
-data.tx=data.tx.map(function(t){ t.amount=clean(t.amount); return t; }).slice(0,20);
 let prices={MOKO:3.20,BTC:5200000,SOL:9800,ETH:150000};
-let stream=null, hideBal=false;
+let stream=null, hideBal=false, txFilter='all', stakeCountdown=30;
 function fmt(n){ return n.toLocaleString('en-US',{maximumFractionDigits:2}); }
 function fmtMoney(n){ return '₱'+Math.floor(n).toLocaleString(); }
-function save(){ localStorage.setItem('mokoV4', JSON.stringify(data)); render(); }
-function showToast(msg){ let t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(function(){t.style.display='none'},2500); }
+function save(){ localStorage.setItem('mokoV5', JSON.stringify(data)); render(); }
+function showToast(m){ let t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(function(){t.style.display='none'},2500); }
 function calcTotal(){ return data.moko*prices.MOKO + data.btc*prices.BTC + data.sol*prices.SOL + data.eth*prices.ETH + data.gcash; }
 function render(){
   document.getElementById('mokoAmt').textContent=fmt(data.moko);
@@ -160,14 +172,23 @@ function render(){
   document.getElementById('stakedAmt').textContent=fmt(data.staked);
   document.getElementById('stakeRewards').textContent=data.rewards.toFixed(2);
   document.getElementById('stakeBar').style.width=Math.min(100, data.staked/10)+'%';
+  document.getElementById('leaderYou').textContent=fmt(data.moko)+' MOKO';
+  document.getElementById('profileTx').textContent=data.tx.length;
+  document.getElementById('profileMoko').textContent=fmt(data.moko);
   let list=document.getElementById('txList');
-  if(data.tx.length===0) list.innerHTML='<div class="text-center text-gray-400 text-xs py-4">Wala pang transactions.<br>Mag-send ka, G!</div>';
-  else list.innerHTML=data.tx.slice(0,8).map(function(tx){
-    let icon=tx.title.includes('Sent')?'📤':tx.title.includes('Received')?'📥':tx.title.includes('Swap')?'🔄':tx.title.includes('Bought')?'🪙':tx.title.includes('Staked')?'💰':tx.title.includes('NFT')?'🎨':'✅';
+  let filtered=data.tx.filter(function(tx){ if(txFilter==='in') return tx.amount>0; if(txFilter==='out') return tx.amount<0; return true; });
+  if(filtered.length===0) list.innerHTML='<div class="text-center text-gray-400 text-xs py-4">Wala pang transactions dito.<br>Mag-send ka, G!</div>';
+  else list.innerHTML=filtered.slice(0,10).map(function(tx){
+    let icon=tx.title.includes('Sent')?'📤':tx.title.includes('Swap')?'🔄':tx.title.includes('Bought')?'🪙':tx.title.includes('Staked')?'💰':tx.title.includes('NFT')?'🎨':tx.title.includes('Claim')?'💰':'✅';
     return '<div class="flex justify-between items-center bg-white/5 rounded-2xl p-3"><div class="flex gap-2.5 items-center min-w-0"><div class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center shrink-0">'+icon+'</div><div class="min-w-0"><div class="font-bold text-[13px] truncate">'+tx.title+'</div><div class="text-[11px] text-gray-400 truncate">'+tx.desc+'</div></div></div><div class="font-black text-[13px] num shrink-0 ml-2 '+(tx.amount>0?'text-green-400':'text-red-400')+'">'+(tx.amount>0?'+':'')+fmt(tx.amount)+' '+tx.coin+'</div></div>';
   }).join('');
 }
-function addTx(title,desc,coin,amount){ data.tx.unshift({title:title,desc:desc,coin:coin,amount:clean(amount)}); if(data.tx.length>20) data.tx=data.tx.slice(0,20); save(); showToast('✅ '+title); }
+function addTx(t,d,c,a){ data.tx.unshift({title:t,desc:d,coin:c,amount:clean(a)}); if(data.tx.length>30) data.tx=data.tx.slice(0,30); save(); showToast('✅ '+t); }
+function filterTx(f){ txFilter=f; ['all','in','out'].forEach(function(x){ document.getElementById('filter-'+x).className='text-[11px] px-2 py-1 rounded-full '+(x===f?'bg-white text-black font-bold':'bg-white/10'); }); render(); }
+function filterCoins(){ let q=document.getElementById('searchInput').value.toLowerCase(); document.querySelectorAll('.coin-item').forEach(function(el){ el.style.display=el.dataset.name.toLowerCase().includes(q)?'block':'none'; }); }
+function toggleMode(){ document.body.classList.toggle('light'); document.getElementById('topBar').classList.toggle('bg-[#050508]/95'); showToast(document.body.classList.contains('light')?'☀️ Light Mode!':'🌙 Dark Mode!'); }
+function toggleHide(){ hideBal=!hideBal; document.getElementById('eyeBtn').textContent=hideBal?'👁️ SHOW':'👁️ HIDE'; render(); }
+function setAlert(){ let p=prompt('Anong price ng MOKO gusto mo ma-alert, G? (Ngayon: ₱'+prices.MOKO.toFixed(2)+')','4.00'); if(p) alert('🔔 Alert set! Pag umabot MOKO sa ₱'+p+', mag-notify ako sayo!'); }
 async function refreshPrices(){
   document.getElementById('lastUpdate').textContent='Updating...';
   try{
@@ -189,24 +210,21 @@ async function refreshPrices(){
 }
 function drawChart(){
   let c=document.getElementById('chart'), ctx=c.getContext('2d');
-  c.width=c.offsetWidth; c.height=96; ctx.clearRect(0,0,c.width,c.height);
-  // Candlestick style - mas maganda!
-  let base=60;
-  for(let i=0;i<14;i++){
-    let x=i*(c.width/14)+8; let h=8+Math.random()*28; let y=base-h/2+Math.random()*10;
+  c.width=c.offsetWidth; c.height=110; ctx.clearRect(0,0,c.width,c.height);
+  let low=999, high=0, pts=[];
+  for(let i=0;i<20;i++){ let v=50+Math.random()*40-10; pts.push(v); if(v<low) low=v; if(v>high) high=v; }
+  document.getElementById('chartLow').textContent='Low: ₱'+(prices.MOKO-0.15).toFixed(2);
+  document.getElementById('chartHigh').textContent='High: ₱'+(prices.MOKO+0.25).toFixed(2);
+  // Candles
+  for(let i=0;i<pts.length;i++){
+    let x=i*(c.width/pts.length)+6; let h=6+Math.random()*22; let y=pts[i];
     ctx.fillStyle=i%2===0?'#22c55e':'#ef4444'; ctx.fillRect(x, y, 10, h);
-    ctx.fillStyle='rgba(255,255,255,.4)'; ctx.fillRect(x+4, y-8, 2, h+16);
+    ctx.fillStyle='rgba(255,255,255,.5)'; ctx.fillRect(x+4, y-6, 2, h+12);
   }
-  // Line
-  ctx.beginPath(); ctx.moveTo(0,60); for(let i=0;i<14;i++) ctx.lineTo(i*(c.width/13), 60-Math.random()*20+Math.random()*20); ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.lineWidth=2; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,60); pts.forEach(function(v,i){ ctx.lineTo(i*(c.width/pts.length), v); }); ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.lineWidth=2; ctx.stroke();
 }
-function toggleHide(){ hideBal=!hideBal; document.getElementById('eyeBtn').textContent=hideBal?'👁️ SHOW':'👁️ HIDE'; render(); }
-function resetWallet(){ if(!confirm('Reset mo wallet mo, G? Babalik sa simula: 1300 MOKO, 10 SOL, etc.')) return; localStorage.removeItem('mokoV4'); localStorage.removeItem('mokoV3'); location.reload(); }
-function showBackup(){
-  let code=JSON.stringify(data);
-  navigator.clipboard.writeText(code).then(function(){ showToast('💾 Backup na-copy! Paste mo sa notes mo!'); });
-  alert('💾 MOKO BACKUP!\n\nNa-copy ko na backup mo!\nPaste mo sa Notes mo!\n\nBackup: '+code.slice(0,80)+'...');
-}
+function resetWallet(){ if(!confirm('Reset mo wallet mo, G? Babalik sa simula!')) return; localStorage.removeItem('mokoV5'); localStorage.removeItem('mokoV4'); location.reload(); }
+function showBackup(){ let code=JSON.stringify(data); navigator.clipboard.writeText(code).then(function(){ showToast('💾 Backup na-copy!'); }); alert('💾 BACKUP!\nNa-copy ko na!\nPaste mo sa Notes mo!'); }
 function openModal(type){
   document.getElementById('modal').classList.remove('hidden');
   let title=document.getElementById('modalTitle'), body=document.getElementById('modalBody');
@@ -215,8 +233,8 @@ function openModal(type){
     body.innerHTML='<label class="text-xs text-gray-400">Coin</label><select id="sendCoin" class="w-full rounded-full px-4 py-3 mt-1"><option value="MOKO">MOKO - '+fmt(data.moko)+'</option><option value="SOL">SOL - '+fmt(data.sol)+'</option><option value="BTC">BTC - '+data.btc+'</option><option value="ETH">ETH - '+data.eth+'</option></select><label class="text-xs text-gray-400 block mt-3">To</label><input id="sendTo" placeholder="@friend mo" class="w-full rounded-full px-4 py-3 mt-1"><label class="text-xs text-gray-400 block mt-3">Amount</label><input id="sendAmt" type="number" placeholder="100" class="w-full rounded-full px-4 py-3 mt-1"><div class="grid grid-cols-3 gap-2 mt-2"><button onclick="document.getElementById(\'sendAmt\').value=50" class="bg-white/10 py-2 rounded-full text-xs font-bold">50</button><button onclick="document.getElementById(\'sendAmt\').value=100" class="bg-white/10 py-2 rounded-full text-xs font-bold">100</button><button onclick="document.getElementById(\'sendAmt\').value=500" class="bg-white/10 py-2 rounded-full text-xs font-bold">500</button></div><button onclick="doSend()" class="w-full moko-bg font-black py-4 rounded-full mt-4">✅ SEND NA!</button>';
   }
   if(type==='receive'){
-    title.textContent='📥 Receive - QR Mo!';
-    body.innerHTML='<div class="text-center"><div class="bg-white rounded-2xl p-5 inline-block"><div class="text-6xl">📱</div><div class="text-black font-black text-xs mt-2">MOKO WALLET QR</div><div class="text-black text-[10px]">MOKO...GQC...MOKO</div></div><div class="bg-white/10 rounded-xl p-3 text-xs break-all mt-3">MOKO...GQC...8x7f...9a2b...MOKO</div><button onclick="copyAddr()" class="w-full bg-green-500 text-black font-black py-3 rounded-full mt-3">📋 COPY ADDRESS!</button></div>';
+    title.textContent='📥 Receive - Real QR!';
+    body.innerHTML='<div class="text-center"><img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=MOKO-GQC-'+data.moko+'" class="mx-auto rounded-2xl bg-white p-2" alt="QR"><div class="text-xs mt-2 text-gray-400">Scan mo to ng ibang phone, G! Totoong QR!</div><div class="bg-white/10 rounded-xl p-3 text-xs break-all mt-2">MOKO...GQC...8x7f...MOKO</div><button onclick="copyAddr()" class="w-full bg-green-500 text-black font-black py-3 rounded-full mt-3">📋 COPY ADDRESS!</button></div>';
   }
   if(type==='swap'){
     title.textContent='🔄 Swap - MOKO to SOL!';
@@ -224,7 +242,7 @@ function openModal(type){
   }
   if(type==='buy'){
     title.textContent='🪙 Buy MOKO!';
-    body.innerHTML='<div class="text-center"><div class="font-black text-3xl num">1 MOKO = ₱'+prices.MOKO.toFixed(2)+'</div><div class="text-xs text-gray-400">Real Price!</div></div><label class="text-xs text-gray-400 block mt-3">Magkano MOKO?</label><input id="buyAmt" type="number" placeholder="100" class="w-full rounded-full px-4 py-3 mt-1"><button onclick="doBuy()" class="w-full bg-yellow-400 text-black font-black py-4 rounded-full mt-3">🪙 BUY MOKO!</button>';
+    body.innerHTML='<div class="text-center"><div class="font-black text-3xl num">1 MOKO = ₱'+prices.MOKO.toFixed(2)+'</div></div><label class="text-xs text-gray-400 block mt-3">Magkano MOKO?</label><input id="buyAmt" type="number" placeholder="100" class="w-full rounded-full px-4 py-3 mt-1"><button onclick="doBuy()" class="w-full bg-yellow-400 text-black font-black py-4 rounded-full mt-3">🪙 BUY MOKO!</button>';
   }
   if(type==='stake'){
     title.textContent='💰 Stake MOKO - 12% APY!';
@@ -244,9 +262,9 @@ function doSend(){
   let coin=document.getElementById('sendCoin').value, to=document.getElementById('sendTo').value||'Friend mo', amt=clean(parseFloat(document.getElementById('sendAmt').value||0));
   if(amt<=0){ alert('Lagay ka amount!'); return; }
   let key=coin.toLowerCase();
-  if(data[key]<amt){ alert('Kulang! Balance mo: '+fmt(data[key])+' '+coin); return; }
+  if(data[key]<amt){ alert('Kulang! Balance: '+fmt(data[key])+' '+coin); return; }
   if(!confirm('Send mo '+fmt(amt)+' '+coin+' kay '+to+'?')) return;
-  data[key]=clean(data[key]-amt); addTx('Sent '+coin, 'To: '+to, coin, -amt); closeModal();
+  data[key]=clean(data[key]-amt); addTx('Sent '+coin, 'To: '+to+' • '+new Date().toLocaleTimeString(), coin, -amt); closeModal();
 }
 function doSwap(){
   let from=document.getElementById('swapFrom').value, to=document.getElementById('swapTo').value, amt=clean(parseFloat(document.getElementById('swapAmt').value||0));
@@ -265,7 +283,7 @@ function doBuy(){
 function doStake(){
   let amt=clean(parseFloat(document.getElementById('stakeAmt').value||0));
   if(amt<=0||data.moko<amt){ alert('Kulang MOKO mo!'); return; }
-  data.moko=clean(data.moko-amt); data.staked=clean(data.staked+amt); addTx('Staked MOKO', '12% APY', 'MOKO', -amt); closeModal(); showToast('💰 Staked! Kikita ka every 30s!');
+  data.moko=clean(data.moko-amt); data.staked=clean(data.staked+amt); addTx('Staked MOKO', '12% APY', 'MOKO', -amt); closeModal(); showToast('💰 Staked! Kikita ka!');
 }
 function claimStake(){
   if(data.rewards<=0){ alert('Wala pang rewards! Hintay ka 30s!'); return; }
@@ -273,7 +291,7 @@ function claimStake(){
 }
 function buyNFT(name,price){
   let cost=clean(price/prices.MOKO);
-  if(data.moko<cost){ alert('Kulang MOKO mo! Need '+fmt(cost)+' MOKO'); return; }
+  if(data.moko<cost){ alert('Kulang MOKO! Need '+fmt(cost)+' MOKO'); return; }
   data.moko=clean(data.moko-cost); addTx('Bought NFT '+name, 'NFT mo na!', 'MOKO', -cost); closeModal();
 }
 let gameScore=0;
@@ -281,7 +299,11 @@ function playGame(){ gameScore+=10; data.moko=clean(data.moko+10); document.getE
 function copyAddr(){ navigator.clipboard.writeText('MOKO...GQC...MOKO'); showToast('📋 Na-copy!'); }
 function clearTx(){ if(confirm('Clear transactions?')){ data.tx=[]; save(); } }
 function selectCoin(c){ openModal('send'); setTimeout(function(){ document.getElementById('sendCoin').value=c; },100); }
-setInterval(function(){ if(data.staked>0){ data.rewards=clean(data.rewards+data.staked*0.0005); save(); } },30000);
+setInterval(function(){
+  if(stakeCountdown>0) stakeCountdown--;
+  else { stakeCountdown=30; if(data.staked>0){ data.rewards=clean(data.rewards+data.staked*0.0005); save(); } }
+  document.getElementById('stakeTimer').textContent=stakeCountdown+'s';
+},1000);
 async function openCamera(){
   document.getElementById('cameraArea').classList.remove('hidden'); document.getElementById('cameraArea').scrollIntoView({behavior:'smooth'});
   try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}); let v=document.getElementById('video'); v.srcObject=stream; v.classList.remove('hidden'); document.getElementById('noCam').classList.add('hidden'); document.getElementById('scanLine').classList.remove('hidden'); document.getElementById('faceResult').textContent='✅ Camera Open!'; }catch(e){ alert('Allow mo camera!'); }
@@ -294,7 +316,7 @@ function verifyFace(){
 function simulateAttack(){ data.blocked++; document.getElementById('aiLog').textContent='🚨 BLOCKED! Total: '+data.blocked; save(); alert('🚨 BLOCKED! Safe ka!'); }
 function scanPhone(){ document.getElementById('aiLog').textContent='🔍 Scanning...'; setTimeout(function(){ document.getElementById('aiLog').textContent='✅ SAFE! Blocked: '+data.blocked; alert('✅ SAFE!'); },1000); }
 function showNotif(){ alert('🔔 1. +100 MOKO from Jishuka!\n2. MOKO +15%!'); }
-function showProfile(){ alert('👤 G, Taga QC\nBalance: '+fmtMoney(calcTotal())+'\nStaked: '+fmt(data.staked)+' MOKO'); }
+function showProfile(){ alert('👤 G, Taga QC\nBalance: '+fmtMoney(calcTotal())+'\nStaked: '+fmt(data.staked)+' MOKO\nLevel: Diamond 💎'); }
 function buyPhone(){ alert('📱 PRE-ORDER MOKO ONE - ₱12,999!\nFree 100 MOKO!'); }
 render(); refreshPrices(); drawChart();
 setInterval(refreshPrices, 60000);
