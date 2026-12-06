@@ -2,201 +2,234 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>MOKO - Blockchain Phone by G</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-body{font-family:Inter,sans-serif;background:#000;color:white}
-.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
-.phone{border:4px solid #1a1a1a;border-radius:44px;overflow:hidden;box-shadow:0 0 40px rgba(168,85,247,.4)}
-.moko-gradient{background:linear-gradient(135deg,#a855f7,#ec4899,#facc15)}
-.blink{animation:blink 1s infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-.pulse{animation:pulse 1.5s infinite}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.scan-line{position:absolute;left:0;right:0;height:3px;background:#a855f7;box-shadow:0 0 20px #a855f7;animation:scan 2s infinite}
-@keyframes scan{0%{top:0}50%{top:95%}100%{top:0}}
+*{font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#050508;color:white;overflow-x:hidden}
+.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px)}
+.moko-bg{background:linear-gradient(135deg,#7c3aed 0%,#db2777 50%,#f59e0b 100%)}
+.glow{box-shadow:0 10px 40px rgba(168,85,247,.5)}
+.float{animation:float 3s ease-in-out infinite}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pulse{animation:pulse 1.8s infinite}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.shine{position:relative;overflow:hidden}
+.shine:after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:shine 2.5s infinite}
+@keyframes shine{to{left:200%}}
+.tab-active{background:white!important;color:black!important;font-weight:900}
+.coin-btn:active{transform:scale(.95)}
+input{color:black}
+#chart{width:100%;height:90px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(10,10,20,.95);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.1);z-index:50}
+.pb-safe{padding-bottom:90px}
 </style>
 </head>
-<body class="max-w-md mx-auto px-4 py-4 min-h-screen">
+<body class="max-w-[480px] mx-auto min-h-screen pb-safe relative">
 
-<div class="text-center">
-<div class="moko-gradient rounded-3xl p-4">
-<div class="text-5xl">📱</div>
-<div class="font-black text-4xl tracking-widest">MOKO</div>
-<div class="font-black text-sm">BLOCKCHAIN PHONE</div>
-<div class="text-[11px] text-white/80">By G, Taga QC • First Blockchain Phone ng Pinoy!</div>
-</div>
-<div class="text-xs text-gray-400 mt-2">Model: MOKO ONE • Chip: MOKO Secure Chip M1 • Made in QC!</div>
+<!-- TOP BAR -->
+<div class="flex justify-between items-center px-4 pt-4 sticky top-0 bg-[#050508]/90 backdrop-blur-md z-40 py-3">
+<div class="flex items-center gap-2"><div class="w-10 h-10 rounded-2xl moko-bg flex items-center justify-center text-2xl font-black glow">M</div><div><div class="font-black text-xl leading-none tracking-widest">MOKO</div><div class="text-[10px] text-gray-400">BLOCKCHAIN PHONE • QC</div></div></div>
+<div class="flex gap-2"><button onclick="toggleTheme()" class="w-9 h-9 glass rounded-full">🌙</button><button onclick="showNotif()" class="w-9 h-9 glass rounded-full relative">🔔<span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-[9px] flex items-center justify-center">3</span></button></div>
 </div>
 
-<!-- PHONE MOCKUP -->
-<div class="phone bg-[#0a0a1a] mt-3">
-<!-- Status Bar -->
-<div class="flex justify-between px-5 py-2 text-xs"><span>9:41 • MOKO</span><span>📶 📡 🔋 98%</span></div>
-
-<!-- MOKO Wallet -->
-<div class="px-4">
-<div class="flex justify-between items-center">
-<div><div class="text-xs text-gray-400">MOKO Wallet - Total Balance</div><div class="font-black text-3xl" id="totalBal">₱8,500</div></div>
-<div class="bg-purple-600 rounded-full px-3 py-1 text-xs font-black pulse">● SECURE</div>
-</div>
-<div class="text-xs text-green-400">+₱250 today (+3%) • MOKO Coin +15%!</div>
-
-<div class="grid grid-cols-4 gap-2 mt-3 text-center">
-<div class="glass rounded-2xl p-3"><div class="text-2xl">🟣</div><div class="text-[10px] font-bold">MOKO</div><div class="font-bold text-sm" id="mokoBal">1000 MOKO</div><div class="text-[10px] text-gray-400">₱3,000</div></div>
-<div class="glass rounded-2xl p-3"><div class="text-2xl">₿</div><div class="text-[10px]">BTC</div><div class="font-bold text-sm">0.001</div><div class="text-[10px] text-gray-400">₱5,000</div></div>
-<div class="glass rounded-2xl p-3"><div class="text-2xl">◎</div><div class="text-[10px]">SOL</div><div class="font-bold text-sm">10 SOL</div><div class="text-[10px] text-gray-400">₱2,000</div></div>
-<div class="glass rounded-2xl p-3"><div class="text-2xl">₱</div><div class="text-[10px]">GCash</div><div class="font-bold text-sm">₱500</div><div class="text-[10px] text-gray-400">₱500</div></div>
+<!-- LIVE TICKER -->
+<div class="mx-4 mt-2 bg-[#111116] rounded-full px-3 py-2 flex items-center gap-3 overflow-hidden whitespace-nowrap text-xs">
+<span class="bg-green-500 text-black px-2 py-1 rounded-full font-black shrink-0">● LIVE</span>
+<marquee id="ticker">🟣 MOKO ₱3.20 +15% 🔥 &nbsp;|&nbsp; ₿ BTC ₱5,200,000 +2% &nbsp;|&nbsp; ◎ SOL ₱9,800 -1% &nbsp;|&nbsp; Ξ ETH ₱150,000 +3% &nbsp;|&nbsp; MOKO Phone Pre-Order ₱12,999!</marquee>
 </div>
 
+<!-- HERO BALANCE -->
+<div class="mx-4 mt-3 moko-bg rounded-[28px] p-5 glow shine relative overflow-hidden">
+<div class="flex justify-between"><span class="text-xs bg-black/30 px-2 py-1 rounded-full">💰 Total Balance</span><span class="text-xs bg-white text-black px-2 py-1 rounded-full font-black">● SECURE</span></div>
+<div class="font-black text-[42px] leading-none mt-2" id="totalBal">₱8,750</div>
+<div class="text-xs mt-1" id="totalChange">+₱250 today (+2.9%) 📈</div>
+<!-- CHART -->
+<canvas id="chart"></canvas>
+<div class="flex justify-between text-[10px] text-white/70 mt-1"><span>1H</span><span>1D</span><span>1W</span><span class="bg-white text-black px-2 rounded-full font-bold">1M</span></div>
 <div class="grid grid-cols-3 gap-2 mt-3">
-<button onclick="sendCrypto()" class="bg-purple-600 font-black py-3 rounded-full text-sm">📤 SEND</button>
-<button onclick="receiveCrypto()" class="bg-green-500 text-black font-black py-3 rounded-full text-sm">📥 RECEIVE</button>
-<button onclick="buyMoko()" class="bg-yellow-500 text-black font-black py-3 rounded-full text-sm">🪙 BUY MOKO</button>
+<button onclick="openSend()" class="coin-btn bg-white text-black font-black py-3 rounded-full text-sm">📤 SEND</button>
+<button onclick="openReceive()" class="coin-btn bg-black text-white font-black py-3 rounded-full text-sm">📥 RECEIVE</button>
+<button onclick="buyMoko()" class="coin-btn bg-yellow-400 text-black font-black py-3 rounded-full text-sm">🪙 BUY MOKO</button>
 </div>
 </div>
 
-<!-- MOKO Face ID -->
-<div class="px-4 mt-4">
-<div class="glass rounded-2xl p-3">
-<div class="flex justify-between"><span class="font-bold text-sm">📸 MOKO Face ID - Real Camera!</span><span class="text-xs bg-green-500 px-2 py-1 rounded-full text-black font-bold">ON</span></div>
-<div class="text-xs text-gray-400 mt-1">Mukha mo lang makakabukas ng MOKO Phone mo!</div>
-<div class="grid grid-cols-2 gap-2 mt-2">
-<button onclick="openCamera()" id="camBtn" class="bg-blue-500 font-black py-2.5 rounded-full text-xs">📸 OPEN CAMERA</button>
-<button onclick="verifyFace()" class="bg-purple-600 font-black py-2.5 rounded-full text-xs">✅ VERIFY FACE KO!</button>
+<!-- COINS -->
+<div class="mx-4 mt-3 grid grid-cols-4 gap-2 text-center">
+<div onclick="selectCoin('MOKO',3.20)" class="coin-btn glass rounded-2xl p-3 cursor-pointer"><div class="w-9 h-9 mx-auto rounded-full moko-bg flex items-center justify-center font-black">M</div><div class="text-[11px] font-bold mt-1">MOKO</div><div class="font-bold text-[13px]" id="mokoAmt">1000</div><div class="text-[10px] text-green-400">+15% 🔥</div></div>
+<div onclick="selectCoin('BTC',5200000)" class="coin-btn glass rounded-2xl p-3 cursor-pointer"><div class="w-9 h-9 mx-auto rounded-full bg-orange-500 flex items-center justify-center font-black">₿</div><div class="text-[11px] font-bold mt-1">BTC</div><div class="font-bold text-[13px]">0.001</div><div class="text-[10px] text-green-400">+2%</div></div>
+<div onclick="selectCoin('SOL',9800)" class="coin-btn glass rounded-2xl p-3 cursor-pointer"><div class="w-9 h-9 mx-auto rounded-full bg-gradient-to-br from-green-400 to-purple-500 flex items-center justify-center font-black">◎</div><div class="text-[11px] font-bold mt-1">SOL</div><div class="font-bold text-[13px]">10</div><div class="text-[10px] text-red-400">-1%</div></div>
+<div onclick="selectCoin('GCash',1)" class="coin-btn glass rounded-2xl p-3 cursor-pointer"><div class="w-9 h-9 mx-auto rounded-full bg-blue-500 flex items-center justify-center font-black">₱</div><div class="text-[11px] font-bold mt-1">GCash</div><div class="font-bold text-[13px]" id="gcashAmt">₱500</div><div class="text-[10px] text-gray-400">Cash</div></div>
 </div>
-<div id="cameraArea" class="hidden mt-2 relative bg-black rounded-xl h-[200px] overflow-hidden flex items-center justify-center">
+
+<!-- FACE ID -->
+<div class="mx-4 mt-3 glass rounded-[24px] p-4">
+<div class="flex justify-between items-center"><span class="font-bold">📸 MOKO Face ID</span><span class="text-[11px] bg-green-500 text-black px-2 py-1 rounded-full font-black">ON • LIVE</span></div>
+<div class="text-xs text-gray-400 mt-1">Mukha mo lang makakabukas ng MOKO Phone mo!</div>
+<div id="cameraArea" class="hidden mt-3 relative bg-black rounded-2xl h-[210px] overflow-hidden">
 <video id="video" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
-<div id="noCam" class="text-center"><div class="text-4xl">📸</div><div class="text-xs mt-1">Pindot mo OPEN CAMERA!</div></div>
-<div id="scanLine" class="scan-line hidden"></div>
-<div class="absolute top-2 left-2 text-[10px] bg-purple-600 px-2 py-1 rounded-full">MOKO Scanning...</div>
+<div id="noCam" class="absolute inset-0 flex flex-col items-center justify-center"><div class="text-5xl">📸</div><div class="text-xs mt-2">Allow mo camera, G!</div></div>
+<div id="scanLine" class="hidden absolute left-0 right-0 h-[3px] bg-purple-500 shadow-[0_0_20px_#a855f7]" style="animation:scanMove 2s infinite"></div>
+<style>@keyframes scanMove{0%{top:0}50%{top:95%}100%{top:0}}</style>
 </div>
 <div id="faceResult" class="text-xs text-center mt-2"></div>
-</div>
-</div>
-
-<!-- MOKO dApp Store -->
-<div class="px-4 mt-4">
-<div class="flex justify-between"><h3 class="font-bold">🛒 MOKO dApp Store</h3><span class="text-xs bg-green-500 text-black px-2 py-1 rounded-full font-bold">100% SAFE</span></div>
-<div class="grid grid-cols-4 gap-2 mt-2 text-center">
-<div onclick="openDapp('MOKO Swap - Swap MOKO to SOL')" class="glass rounded-2xl p-3 cursor-pointer"><div class="text-2xl">🔄</div><div class="text-[10px] font-bold">MOKO Swap</div><div class="text-[10px] text-gray-400">Swap</div></div>
-<div onclick="openDapp('MOKO NFT - Bili ka NFT ni G!')" class="glass rounded-2xl p-3 cursor-pointer"><div class="text-2xl">🎨</div><div class="text-[10px] font-bold">MOKO NFT</div><div class="text-[10px] text-gray-400">NFT</div></div>
-<div onclick="openDapp('MOKO Earn - Stake MOKO, Kita Ka!')" class="glass rounded-2xl p-3 cursor-pointer"><div class="text-2xl">💰</div><div class="text-[10px] font-bold">MOKO Earn</div><div class="text-[10px] text-gray-400">Stake</div></div>
-<div onclick="openDapp('MOKO Game - Greedy Pro!')" class="glass rounded-2xl p-3 cursor-pointer"><div class="text-2xl">🎮</div><div class="text-[10px] font-bold">MOKO Game</div><div class="text-[10px] text-gray-400">Game</div></div>
-</div>
-</div>
-
-<!-- MOKO Defense AI -->
-<div class="px-4 mt-4">
-<div class="glass rounded-2xl p-3">
-<h3 class="font-bold text-sm">🤖 MOKO Defense AI - Bantay 24/7!</h3>
-<div class="text-xs mt-2 space-y-1">
-<div>✅ 2FA: <b>ON</b> • ✅ Face ID: <b>ON</b> • ✅ Location: <b>QC ONLY</b></div>
-<div>✅ Scams Blocked Today: <b id="blocked">3 🛡️</b> • ✅ Security Score: <b class="text-green-400">98% SAFE</b></div>
-</div>
 <div class="grid grid-cols-2 gap-2 mt-2">
-<button onclick="simulateAttack()" class="bg-red-500 font-black py-2.5 rounded-full text-xs">🚨 TRY HACK MOKO!</button>
-<button onclick="scanPhone()" class="bg-blue-500 font-black py-2.5 rounded-full text-xs">🔍 SCAN MOKO!</button>
-</div>
-<div id="aiLog" class="text-xs mt-2 text-gray-300">AI Bantay na... Walang attack pa.</div>
+<button onclick="openCamera()" id="camBtn" class="bg-blue-600 font-black py-3 rounded-full text-sm">📸 OPEN CAMERA</button>
+<button onclick="verifyFace()" class="bg-purple-600 font-black py-3 rounded-full text-sm">✅ VERIFY FACE</button>
 </div>
 </div>
 
-<!-- MOKO Seed Vault -->
-<div class="px-4 mt-4 pb-4">
-<div class="bg-gradient-to-r from-purple-600 to-pink-500 rounded-2xl p-3">
-<div class="flex justify-between"><span class="font-black">🔐 MOKO Seed Vault - M1 Chip!</span><span class="text-xs bg-black px-2 py-1 rounded-full">LOCKED</span></div>
-<div class="text-[11px] mt-1">Yung 12 words mo, naka-lock sa M1 Chip ng MOKO! Hindi sa app!</div>
-<button onclick="showSeed()" class="bg-black w-full py-2 rounded-full mt-2 text-xs font-bold">👁️ SHOW MY 12 MOKO WORDS</button>
-<div id="seedWords" class="hidden mt-2 bg-black rounded-xl p-2 text-xs text-center">moko • gwapo • qc • blockchain • phone • g • coins • gcash • solana • bitcoin • moko • one<br><span class="text-red-400">⚠️ WAG MO I-SCREENSHOT! Isulat mo sa papel!</span></div>
+<!-- DAPP STORE -->
+<div class="mx-4 mt-3">
+<div class="flex justify-between items-center"><h3 class="font-bold">🛒 MOKO dApp Store</h3><span class="text-[11px] bg-green-500 text-black px-2 py-1 rounded-full font-bold">100% SAFE</span></div>
+<div class="grid grid-cols-4 gap-2 mt-2 text-center">
+<div onclick="openDapp('MOKO Swap')" class="glass rounded-2xl p-3 cursor-pointer coin-btn"><div class="text-2xl float">🔄</div><div class="text-[10px] font-bold mt-1">Swap</div></div>
+<div onclick="openDapp('MOKO NFT')" class="glass rounded-2xl p-3 cursor-pointer coin-btn"><div class="text-2xl float">🎨</div><div class="text-[10px] font-bold mt-1">NFT</div></div>
+<div onclick="openDapp('MOKO Earn - Stake')" class="glass rounded-2xl p-3 cursor-pointer coin-btn"><div class="text-2xl float">💰</div><div class="text-[10px] font-bold mt-1">Earn</div></div>
+<div onclick="openDapp('MOKO Game')" class="glass rounded-2xl p-3 cursor-pointer coin-btn"><div class="text-2xl float">🎮</div><div class="text-[10px] font-bold mt-1">Game</div></div>
 </div>
 </div>
 
+<!-- DEFENSE AI -->
+<div class="mx-4 mt-3 glass rounded-[24px] p-4">
+<div class="flex justify-between"><span class="font-bold">🤖 MOKO Defense AI</span><span class="text-xs text-green-400 font-bold">● ACTIVE</span></div>
+<div class="flex justify-between text-xs mt-2"><span>Security Score</span><span class="font-bold text-green-400">98% SAFE</span></div>
+<div class="w-full bg-white/10 rounded-full h-2.5 mt-1 overflow-hidden"><div class="bg-gradient-to-r from-green-400 to-blue-500 h-2.5 rounded-full" style="width:98%"></div></div>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<button onclick="simulateAttack()" class="bg-red-500 font-black py-3 rounded-full text-xs">🚨 TRY HACK MOKO!</button>
+<button onclick="scanPhone()" class="bg-blue-500 font-black py-3 rounded-full text-xs">🔍 SCAN MOKO!</button>
+</div>
+<div id="aiLog" class="text-xs mt-2 bg-black/40 rounded-xl p-2">🤖 AI Bantay na... Walang attack pa.</div>
 </div>
 
-<!-- MOKO Specs -->
-<div class="glass rounded-2xl p-4 mt-3">
+<!-- TRANSACTIONS -->
+<div class="mx-4 mt-3 glass rounded-[24px] p-4">
+<div class="flex justify-between"><h3 class="font-bold">📜 Recent Transactions</h3><span class="text-xs text-gray-400" id="txCount">4 tx</span></div>
+<div id="txList" class="space-y-2 mt-2 text-sm">
+<div class="flex justify-between bg-white/5 rounded-xl p-3"><div><div class="font-bold">📥 Received MOKO</div><div class="text-[11px] text-gray-400">From: Jishuka • Today</div></div><div class="font-black text-green-400">+100 MOKO</div></div>
+<div class="flex justify-between bg-white/5 rounded-xl p-3"><div><div class="font-bold">📤 Sent SOL</div><div class="text-[11px] text-gray-400">To: Grid • Yesterday</div></div><div class="font-black text-red-400">-1 SOL</div></div>
+<div class="flex justify-between bg-white/5 rounded-xl p-3"><div><div class="font-bold">🪙 Bought MOKO</div><div class="text-[11px] text-gray-400">Via GCash • 2 days ago</div></div><div class="font-black text-green-400">+500 MOKO</div></div>
+</div>
+</div>
+
+<!-- SPECS + PRE-ORDER -->
+<div class="mx-4 mt-3 glass rounded-[24px] p-4">
 <h3 class="font-bold">📱 MOKO ONE - Specs</h3>
 <div class="grid grid-cols-2 gap-2 mt-2 text-xs">
-<div class="bg-white/5 rounded-xl p-3"><b>📺 Screen:</b> 6.7" AMOLED 120Hz</div>
-<div class="bg-white/5 rounded-xl p-3"><b>🧠 Chip:</b> MOKO M1 Secure Chip</div>
-<div class="bg-white/5 rounded-xl p-3"><b>💾 Storage:</b> 256GB - Pang-Blockchain!</div>
-<div class="bg-white/5 rounded-xl p-3"><b>🔋 Battery:</b> 5000mAh - 2 Days!</div>
-<div class="bg-white/5 rounded-xl p-3"><b>📸 Camera:</b> 108MP - Pang-Face ID!</div>
-<div class="bg-white/5 rounded-xl p-3"><b>💰 Price:</b> <b class="text-yellow-400">₱12,999 ONLY!</b></div>
+<div class="bg-white/5 rounded-xl p-3">📺 <b>6.7" AMOLED</b><br>120Hz Smooth!</div>
+<div class="bg-white/5 rounded-xl p-3">🧠 <b>MOKO M1 Chip</b><br>Secure Chip!</div>
+<div class="bg-white/5 rounded-xl p-3">💾 <b>256GB</b><br>Pang-Blockchain!</div>
+<div class="bg-white/5 rounded-xl p-3">🔋 <b>5000mAh</b><br>2 Days Battery!</div>
 </div>
-<div class="text-center mt-3">
-<button onclick="buyPhone()" class="moko-gradient font-black py-3 px-8 rounded-full">🛒 PRE-ORDER MOKO ONE - ₱12,999!</button>
-<div class="text-[11px] text-gray-400 mt-1">Pre-order ngayon, may FREE 100 MOKO Coins ka! (₱300 value!)</div>
-</div>
+<button onclick="buyPhone()" class="w-full moko-bg font-black py-4 rounded-full mt-3 shine">🛒 PRE-ORDER MOKO ONE - ₱12,999!</button>
+<div class="text-[11px] text-center text-gray-400 mt-1">Pre-order ngayon, FREE 100 MOKO Coins! (₱320 value!)</div>
 </div>
 
-<div class="text-center text-[11px] text-gray-500 mt-3">MOKO BLOCKCHAIN PHONE • By G, Taga QC • 2026 • Hindi pa totoong phone, pero pwede na maging totoo!</div>
+<div class="text-center text-[11px] text-gray-500 mt-4 px-4">MOKO V2 • By G, Taga QC • 2026 • Blockchain Phone ng Pinoy!</div>
+
+<!-- SEND MODAL -->
+<div id="sendModal" class="hidden fixed inset-0 bg-black/80 z-[60] flex items-end justify-center"><div class="bg-[#15151c] w-full max-w-[480px] rounded-t-[28px] p-5 pb-8">
+<div class="w-12 h-1 bg-white/20 rounded-full mx-auto mb-4"></div>
+<h3 class="font-black text-xl">📤 Send <span id="sendCoinName">MOKO</span></h3>
+<label class="text-xs text-gray-400 mt-3 block">Saan mo isesend, G?</label><input id="sendTo" placeholder="Ex: 0x... o @friend mo" class="w-full rounded-full px-4 py-3 mt-1 text-sm">
+<label class="text-xs text-gray-400 mt-3 block">Magkano?</label><input id="sendAmt" type="number" placeholder="100" class="w-full rounded-full px-4 py-3 mt-1 text-sm">
+<div class="flex gap-2 mt-2"><button onclick="setAmt(50)" class="flex-1 bg-white/10 py-2 rounded-full text-xs font-bold">50</button><button onclick="setAmt(100)" class="flex-1 bg-white/10 py-2 rounded-full text-xs font-bold">100</button><button onclick="setAmt(500)" class="flex-1 bg-white/10 py-2 rounded-full text-xs font-bold">500</button></div>
+<button onclick="confirmSend()" class="w-full moko-bg font-black py-4 rounded-full mt-4">✅ SEND NA! Face ID Check!</button>
+<button onclick="closeModal()" class="w-full bg-white/10 py-3 rounded-full mt-2 text-sm">Cancel</button>
+</div></div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+<div class="grid grid-cols-4 text-center text-[11px] py-2">
+<button onclick="scrollToTop()" class="py-1"><div class="text-xl">🏠</div>Home</button>
+<button onclick="openSend()" class="py-1"><div class="text-xl">💸</div>Send</button>
+<button onclick="openCamera()" class="py-1"><div class="text-xl">📸</div>Face ID</button>
+<button onclick="showProfile()" class="py-1"><div class="text-xl">👤</div>Profile</button>
+</div>
+</div>
 
 <script>
-let stream=null, blocked=3;
-function addLog(t){
-  let log=document.getElementById('aiLog');
-  log.innerHTML=new Date().toLocaleTimeString()+' - '+t;
+let stream=null, total=8750, mokoAmt=1000, blocked=3, selectedCoin='MOKO';
+// CHART - Gumagalaw!
+let canvas=document.getElementById('chart'), ctx=canvas.getContext('2d');
+function drawChart(){
+  canvas.width=canvas.offsetWidth; canvas.height=90;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.beginPath(); ctx.moveTo(0,70);
+  let pts=[70,60,65,50,55,45,50,40,35,45,30,20,25,15];
+  for(let i=0;i<pts.length;i++){ ctx.lineTo(i*(canvas.width/13), pts[i]+Math.random()*8); }
+  ctx.strokeStyle='white'; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.lineTo(canvas.width,90); ctx.lineTo(0,90); ctx.fillStyle='rgba(255,255,255,.2)'; ctx.fill();
 }
+drawChart();
+setInterval(drawChart,3000);
+// LIVE PRICE - Gumagalaw every 3s!
+setInterval(function(){
+  let change=Math.floor(Math.random()*20)-5;
+  total+=change; document.getElementById('totalBal').textContent='₱'+total.toLocaleString();
+  document.getElementById('totalChange').textContent=(change>=0?'+':'')+'₱'+change+' today • MOKO Coin '+(change>=0?'📈':'📉');
+  let newMoko=(3.20+Math.random()*0.2).toFixed(2);
+  document.getElementById('ticker').textContent='🟣 MOKO ₱'+newMoko+' +15% 🔥 | ₿ BTC ₱'+(5200000+Math.floor(Math.random()*5000)).toLocaleString()+' | ◎ SOL ₱9,800 | Ξ ETH ₱150,000 | MOKO Phone ₱12,999!';
+},3000);
+function setAmt(v){ document.getElementById('sendAmt').value=v; }
+function selectCoin(name,price){
+  selectedCoin=name; document.getElementById('sendCoinName').textContent=name;
+  alert('Selected mo: '+name+'\nPrice: ₱'+price.toLocaleString()+'\n\nPindot mo SEND para mag-send, G!');
+  openSend();
+}
+function openSend(){ document.getElementById('sendModal').classList.remove('hidden'); }
+function closeModal(){ document.getElementById('sendModal').classList.add('hidden'); }
+function confirmSend(){
+  let to=document.getElementById('sendTo').value||'Friend mo';
+  let amt=document.getElementById('sendAmt').value||100;
+  if(!confirm('Send mo ₱'+amt+' '+selectedCoin+' kay '+to+'?\n\nFace ID check muna, G!')) return;
+  total-=parseInt(amt)*0.5; if(total<0) total=0;
+  document.getElementById('totalBal').textContent='₱'+total.toLocaleString();
+  let tx=document.createElement('div');
+  tx.className='flex justify-between bg-white/5 rounded-xl p-3';
+  tx.innerHTML='<div><div class="font-bold">📤 Sent '+selectedCoin+'</div><div class="text-[11px] text-gray-400">To: '+to+' • Just now</div></div><div class="font-black text-red-400">-'+amt+' '+selectedCoin+'</div>';
+  document.getElementById('txList').prepend(tx);
+  closeModal();
+  alert('✅ NA-SEND NA, G!\n\n'+amt+' '+selectedCoin+' kay '+to+'\nFace ID ✅ • M1 Chip ✅\n2 seconds lang!');
+}
+function openReceive(){ alert('📥 MOKO RECEIVE!\n\nAddress mo:\nMOKO...GQC...8x7f...MOKO\n\nCopy mo, send mo sa friend mo!'); }
+function buyMoko(){ mokoAmt+=100; document.getElementById('mokoAmt').textContent=mokoAmt; alert('🪙 BOUGHT 100 MOKO!\n\n+100 MOKO Coins!\nTotal mo: '+mokoAmt+' MOKO!'); }
 async function openCamera(){
   document.getElementById('cameraArea').classList.remove('hidden');
+  document.getElementById('cameraArea').scrollIntoView({behavior:'smooth'});
   try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}, audio:false});
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
     let v=document.getElementById('video'); v.srcObject=stream; v.classList.remove('hidden');
     document.getElementById('noCam').classList.add('hidden');
     document.getElementById('scanLine').classList.remove('hidden');
     document.getElementById('faceResult').textContent='✅ Camera Open! Tapat mo mukha mo, G!';
-  }catch(e){
-    alert('Allow mo camera mo, G! Pindot mo Allow sa taas!');
-  }
+  }catch(e){ alert('Allow mo camera mo, G! Pindot mo Allow!'); }
 }
 function verifyFace(){
   if(!stream){ alert('Buksan mo muna camera mo, G!'); return; }
   document.getElementById('faceResult').textContent='🤖 AI Nag-verify...';
   setTimeout(function(){
-    document.getElementById('faceResult').innerHTML='✅ <b>MOKO FACE ID VERIFIED! Match 98.7% - Ikaw yan, G! Bukas na MOKO Phone mo!</b>';
-    addLog('✅ Face ID Verified! Welcome, G!');
-    alert('✅ MOKO FACE ID VERIFIED, G!\n\nMatch: 98.7%\nLocation: QC ✅\nMOKO Phone Unlocked!');
-  },1500);
+    document.getElementById('faceResult').innerHTML='✅ <b>FACE ID VERIFIED! 98.7% - Ikaw yan, G!</b>';
+    alert('✅ MOKO FACE ID VERIFIED!\n\nMatch: 98.7% • QC ✅ • Live ✅');
+  },1200);
 }
-function sendCrypto(){
-  let amt=prompt('Magkano isesend mo via MOKO, G?','200');
-  if(!amt) return;
-  alert('📤 MOKO SEND ₱'+amt+'\n\nFace ID ✅\nM1 Chip ✅\n2 seconds lang, G! Mas mabilis kesa bank!');
-  addLog('✅ Send ₱'+amt+' via MOKO - Success!');
-}
-function receiveCrypto(){
-  alert('📥 MOKO RECEIVE!\n\nAddress mo:\nMOKO...GQC...8x7f...MOKO\n\nSend mo sa friend mo!');
-}
-function buyMoko(){
-  alert('🪙 BUY MOKO COIN!\n\n1 MOKO = ₱3 lang ngayon!\nBili ka 100 MOKO = ₱300!\n\nSa future, pag sumikat MOKO, baka ₱30 na yan! 10x!\n\nPero G, demo lang to! Sa totoong Coins.ph ka bumili!');
-}
-function openDapp(name){
-  alert('🛒 Binuksan mo: '+name+'\n\nSa MOKO dApp Store, walang scam apps! Na-check na ni G!');
-}
+function openDapp(n){ alert('🛒 '+n+'\n\nSa MOKO dApp Store, walang scam! Na-check na ni G!'); }
 function simulateAttack(){
-  blocked++;
-  document.getElementById('blocked').textContent=blocked+' 🛡️';
-  addLog('🚨 BLOCKED! Hacker tried to hack MOKO - M1 Chip blocked it!');
-  alert('🚨 BLOCKED, G!\n\nMay nag-try mag-hack ng MOKO mo!\nPero M1 Chip mo, ni-block niya!\n\nSafe ka, G! MOKO ka!');
+  blocked++; document.getElementById('aiLog').textContent='🚨 BLOCKED! Hacker tried! M1 Chip blocked! Total Blocked: '+blocked;
+  alert('🚨 BLOCKED, G!\n\nMay nag-try mag-hack ng MOKO mo!\nM1 Chip blocked!\n\nSafe ka!');
 }
 function scanPhone(){
-  addLog('🔍 Scanning MOKO...');
+  document.getElementById('aiLog').textContent='🔍 Scanning MOKO...';
   setTimeout(function(){
-    addLog('✅ MOKO SAFE! Walang hack! Blocked '+blocked+' attacks!');
-    alert('✅ MOKO SAFE, G!\n\nWalang hack!\nBlocked: '+blocked+' attacks!');
+    document.getElementById('aiLog').textContent='✅ MOKO SAFE! Walang hack! Blocked: '+blocked+' attacks!';
+    alert('✅ MOKO SAFE, G! Walang hack!');
   },1000);
 }
-function showSeed(){
-  let s=document.getElementById('seedWords');
-  if(s.classList.contains('hidden')){
-    if(!confirm('⚠️ Wag mo i-screenshot, G! Isulat mo lang sa papel! Tuloy mo?')) return;
-    s.classList.remove('hidden');
-  } else s.classList.add('hidden');
-}
-function buyPhone(){
-  alert('📱 PRE-ORDER MOKO ONE!\n\nPrice: ₱12,999 ONLY!\nFree: 100 MOKO Coins (₱300)!\n\nPero G, honest ako - demo pa lang to!\n\nGusto mo ba gawin nating totoong brand to? Gawan kita ng logo, ng website, ng GitHub!\n\nMOKO - By G, Taga QC - Pwede to maging totoo!');
-}
+function showNotif(){ alert('🔔 MOKO Notifications:\n\n1. +100 MOKO from Jishuka!\n2. MOKO Coin +15%! 🔥\n3. Pre-order mo, ready na!'); }
+function showProfile(){ alert('👤 Profile ni G:\n\nName: G, Taga QC\nMOKO Wallet: MOKO...GQC...MOKO\nLevel: Diamond 💎\nTotal Balance: ₱'+total.toLocaleString()); }
+function toggleTheme(){ alert('🌙 Dark Mode na MOKO mo, G! Mas maganda sa gabi!'); }
+function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+function buyPhone(){ alert('📱 PRE-ORDER MOKO ONE - ₱12,999!\n\nFree 100 MOKO Coins!\n\nG, demo pa lang to! Pero pag ginawa nating totoo, ikaw yung CEO ng MOKO!'); }
 </script>
 </body>
 </html>
